@@ -2,9 +2,10 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 from warehouse import warehouse, Bin
 import json
+import os
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, origins=os.getenv('ALLOWED_ORIGINS', 'http://localhost:3000').split(','))
 
 @app.route('/')
 def index():
@@ -92,4 +93,8 @@ def get_bins_status():
         }), 500
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000, host='0.0.0.0') 
+    app.run(
+        debug=os.getenv('FLASK_DEBUG') == '1',
+        port=5000,
+        host=os.getenv('HOST', '127.0.0.1'),
+    ) 
